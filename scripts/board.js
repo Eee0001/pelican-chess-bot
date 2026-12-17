@@ -1,7 +1,7 @@
 // Reference to the chessboard DOM element
 const chessboard = document.getElementById("chessboard");
 
-// Inits chessboard DOM structure
+// Creates the chessboard DOM structure
 function createBoard () {
     for (let i = 0; i < 64; i++) {
         let tile = document.createElement("div");
@@ -19,31 +19,17 @@ function createBoard () {
 createBoard();
 
 // Updates chessboard with position data
-function renderBoard (position) {
+function renderBoard (depth) {
     for (let i = 0; i < 64; i++) {
-        chessboard.children[i].dataset.piece = NAMES[position[i]];
+        chessboard.children[i].dataset.piece = NAMES[depthBoards[index * 64 + i]];
     }
 }
-
-// Inits chessboard starting positon
-renderBoard([
-    12, 11, 10, 13, 14, 10, 11, 12,
-    9 , 9 , 9 , 9 , 9 , 9 , 9 , 9 ,
-    0 , 0 , 0 , 0 , 0 , 0 , 0 , 0 ,
-    0 , 0 , 0 , 0 , 0 , 0 , 0 , 0 ,
-    0 , 0 , 0 , 0 , 0 , 0 , 0 , 0 ,
-    0 , 0 , 0 , 0 , 0 , 0 , 0 , 0 ,
-    1 , 1 , 1 , 1 , 1 , 1 , 1 , 1 ,
-    4 , 3 , 2 , 5 , 6 , 2 , 3 , 4
-]);
 
 // Reference to currently selected piece
 let selected = null;
 
 // Starts dragging on mouse down
 chessboard.onpointerdown = function (e) {
-    console.log(e.target);
-    
     if (e.target.dataset.piece !== NAMES[PIECES.EMPTY]) {
         selected = e.target;
     
@@ -55,8 +41,6 @@ chessboard.onpointerdown = function (e) {
 
 // Ends piece dragging on mouse up
 chessboard.onpointerup = function (e) {
-    console.log(e.target);
-    
     if (selected) {
         let piece = ghost.dataset.piece;
 

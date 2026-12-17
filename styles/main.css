@@ -46,6 +46,8 @@ body {
   display: block;
 
   background-size: contain;
+  
+  user-select: none;
 }
 
 .tile[data-piece]:not([data-piece="empty"]) {

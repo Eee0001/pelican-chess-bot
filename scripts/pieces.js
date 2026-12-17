@@ -1,11 +1,14 @@
+// Inits piece data ids
 const PIECES = Object.freeze({
     EMPTY: 0b0000, PAWN: 0b0001, KNIGHT: 0b0010, BISHOP: 0b0011, ROOK: 0b0100, QUEEN: 0b0101, KING: 0b0110
 });
 
+// Inits flag data ids
 const FLAGS = Object.freeze({
     TYPE: 0b0111, COLOR: 0b1000, WHITE: 0b0000, BLACK: 0b1000
 });
 
+// Generates piece data values
 const NAMES = (()=>{
     const names = {};
 

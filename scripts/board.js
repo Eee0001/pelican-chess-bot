@@ -1,5 +1,7 @@
+// Reference to the chessboard DOM element
 const chessboard = document.getElementById("chessboard");
 
+// Inits chessboard DOM structure
 function createBoard () {
     for (let i = 0; i < 64; i++) {
         let tile = document.createElement("div");
@@ -16,12 +18,14 @@ function createBoard () {
 
 createBoard();
 
+// Updates chessboard with position data
 function renderBoard (position) {
     for (let i = 0; i < 64; i++) {
         chessboard.children[i].dataset.piece = NAMES[position[i]];
     }
 }
 
+// Inits chessboard starting positon
 renderBoard([
     12, 11, 10, 13, 14, 10, 11, 12,
     9 , 9 , 9 , 9 , 9 , 9 , 9 , 9 ,
@@ -33,8 +37,10 @@ renderBoard([
     4 , 3 , 2 , 5 , 6 , 2 , 3 , 4
 ]);
 
+// Reference to currently selected piece
 let selected = null;
 
+// Starts dragging on mouse down
 chessboard.onpointerdown = function (e) {
     console.log(e.target);
     
@@ -47,6 +53,7 @@ chessboard.onpointerdown = function (e) {
     }
 };
 
+// Ends piece dragging on mouse up
 chessboard.onpointerup = function (e) {
     console.log(e.target);
     
@@ -63,6 +70,7 @@ chessboard.onpointerup = function (e) {
     }
 };
 
+// Displays ghost piece while dragging
 let ghost = document.createElement("div");
 
 ghost.id = "ghost";

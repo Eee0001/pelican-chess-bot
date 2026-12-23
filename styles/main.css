@@ -22,3 +22,122 @@ body {
 
 /*------------------------------------------------------------------------------*/
 /*------------------------------------------------------------------------------*/
+
+.chessboard {
+  position: absolute;
+  display: grid;
+  
+  grid-template-rows: repeat(8, 1fr);
+  grid-template-columns: repeat(8, 1fr);
+  
+  width: 100vmin;
+  height: 100vmin;
+  
+  background-size: contain;
+  background-image: url(../assets/board.svg);
+}
+
+/*------------------------------------------------------------------------------*/
+/*------------------------------------------------------------------------------*/
+
+.tile {
+  position: relative;
+  display: block;
+  
+  cursor: grab;
+  
+  user-select: none;
+  
+  background-size: contain;
+}
+
+/*------------------------------------------------------------------------------*/
+/*------------------------------------------------------------------------------*/
+
+.tile[data-piece="0"] {
+  cursor: default;
+}
+
+/*------------------------------------------------------------------------------*/
+/*------------------------------------------------------------------------------*/
+
+.ghost {
+  position: absolute;
+  
+  top: 0px;
+  left: 0px;
+  
+  transform: translate(-50%, -50%);
+  
+  width: 12.5vmin;
+  height: 12.5vmin;
+  
+  opacity: 1;
+  
+  transition: opacity 0.1s linear;
+  
+  pointer-events: none;
+  
+  background-size: contain;
+}
+
+/*------------------------------------------------------------------------------*/
+/*------------------------------------------------------------------------------*/
+
+.ghost[data-piece="0"] {
+  opacity: 0;
+}
+
+/*------------------------------------------------------------------------------*/
+/*------------------------------------------------------------------------------*/
+
+[data-piece="1"] {
+  background-image: url(../assets/white-pawn.svg);
+}
+
+[data-piece="2"] {
+  background-image: url(../assets/white-knight.svg);
+}
+
+[data-piece="3"] {
+  background-image: url(../assets/white-bishop.svg);
+}
+
+[data-piece="4"] {
+  background-image: url(../assets/white-rook.svg);
+}
+
+[data-piece="5"] {
+  background-image: url(../assets/white-queen.svg);
+}
+
+[data-piece="6"] {
+  background-image: url(../assets/white-king.svg);
+}
+
+[data-piece="9"] {
+  background-image: url(../assets/black-pawn.svg);
+}
+
+[data-piece="10"] {
+  background-image: url(../assets/black-knight.svg);
+}
+
+[data-piece="11"] {
+  background-image: url(../assets/black-bishop.svg);
+}
+
+[data-piece="12"] {
+  background-image: url(../assets/black-rook.svg);
+}
+
+[data-piece="13"] {
+  background-image: url(../assets/black-queen.svg);
+}
+
+[data-piece="14"] {
+  background-image: url(../assets/black-king.svg);
+}
+
+/*------------------------------------------------------------------------------*/
+/*------------------------------------------------------------------------------*/

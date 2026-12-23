@@ -19,9 +19,9 @@ function createBoard () {
 createBoard();
 
 // Updates chessboard with position data
-function renderBoard (depth) {
+function renderBoard (index) {
     for (let i = 0; i < 64; i++) {
-        chessboard.children[i].dataset.piece = NAMES[depthBoards[index * 64 + i]];
+        chessboard.children[i].dataset.piece = NAMES[boardBuffer[index * 64 + i]];
     }
 }
 
@@ -51,6 +51,8 @@ chessboard.onpointerup = function (e) {
         ghost.dataset.piece = NAMES[PIECES.EMPTY];
 
         selected = null;
+        
+        playMove(0, );
     }
 };
 
